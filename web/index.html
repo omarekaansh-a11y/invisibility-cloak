@@ -112,13 +112,43 @@
         </div>
 
         <div id="camera-fallback" class="camera-fallback" hidden>
-          <h2 class="notif-title">CAMERA ACCESS REQUIRED</h2>
-          <p id="fallback-message" class="notif-subtitle">
-            Allow camera access to start the invisibility cloak.
-          </p>
-          <button id="retry-camera-btn" class="btn btn-primary" type="button">
-            Enable Camera
-          </button>
+          <div class="fallback-content">
+            <div class="fallback-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+                <rect
+                  x="5"
+                  y="13"
+                  width="38"
+                  height="26"
+                  rx="5"
+                  stroke="#F7F7F7"
+                  stroke-width="2.6"
+                />
+                <path
+                  d="M16 13L18.8 8.5H29.2L32 13"
+                  stroke="#F7F7F7"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="24"
+                  cy="26"
+                  r="6.5"
+                  stroke="#F7F7F7"
+                  stroke-width="2.6"
+                />
+                <circle cx="35.5" cy="19.5" r="1.8" fill="#F7F7F7" />
+              </svg>
+            </div>
+            <h2 class="fallback-title">CAMERA ACCESS REQUIRED</h2>
+            <p id="fallback-message" class="fallback-subtitle">
+              Allow camera access to start the invisibility cloak.
+            </p>
+            <button id="retry-camera-btn" class="btn btn-primary fallback-btn" type="button">
+              Enable Camera
+            </button>
+          </div>
         </div>
       </section>
     </main>

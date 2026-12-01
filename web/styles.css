@@ -220,12 +220,59 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: rgba(17, 17, 17, 0.84);
-  backdrop-filter: blur(8px);
+  background: rgba(17, 17, 17, 0.88);
+  backdrop-filter: blur(10px);
   text-align: center;
-  padding: 20px;
+  padding: 24px;
   z-index: 20;
+}
+
+.fallback-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 460px;
+  /* Slight upward shift for true optical centering in fullscreen viewports */
+  transform: translateY(-3%);
+}
+
+.fallback-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+}
+
+.fallback-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fallback-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--white);
+}
+
+.fallback-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.fallback-btn {
+  margin-top: 6px;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
 }
 
 .countdown-overlay[hidden],
