@@ -89,15 +89,39 @@ body {
   display: none;
 }
 
-.notif-section {
+.notif-step {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  animation: notif-in 0.22s ease-out;
 }
 
-.notif-divider {
-  height: 1px;
-  background: var(--border);
+.notif-step[hidden] {
+  display: none;
+}
+
+@keyframes notif-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notif-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-ghost {
+  color: var(--muted);
 }
 
 /* Visual hierarchy: Title (Bebas Neue) > Subtitle (Aeonik) > Meta (Aeonik) */

@@ -4,10 +4,9 @@
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
   const statusPill = document.getElementById("status-pill");
-  const notifTitle = document.getElementById("notif-title");
-  const notifSubtitle = document.getElementById("notif-subtitle");
   const notifBody = document.getElementById("notif-body");
   const togglePanelBtn = document.getElementById("toggle-panel-btn");
+  const stepPanels = Array.from(document.querySelectorAll(".notif-step"));
 
   const fallback = document.getElementById("camera-fallback");
   const fallbackMessage = document.getElementById("fallback-message");
@@ -17,6 +16,10 @@
 
   const captureTimerBtn = document.getElementById("capture-timer-btn");
   const captureNowBtn = document.getElementById("capture-now-btn");
+  const step2BackBtn = document.getElementById("step2-back-btn");
+  const step2NextBtn = document.getElementById("step2-next-btn");
+  const step3BackBtn = document.getElementById("step3-back-btn");
+  const recaptureBtn = document.getElementById("recapture-btn");
   const ghostBtn = document.getElementById("ghost-btn");
   const toleranceSlider = document.getElementById("tolerance-slider");
   const colorButtons = Array.from(document.querySelectorAll(".color-btn"));
@@ -29,6 +32,7 @@
   let ghostMode = false;
   let sensitivity = 1.0;
   let timerId = null;
+  let currentStep = 1;
 
   // HSV thresholds in OpenCV scale: H [0..179], S [0..255], V [0..255]
   const PRESETS = {
@@ -39,6 +43,21 @@
     green: [{ hMin: 35, hMax: 85, sMin: 75, vMin: 55 }],
     blue: [{ hMin: 95, hMax: 132, sMin: 90, vMin: 60 }],
   };
+
+  function showStep(stepNumber) {
+    currentStep = stepNumber;
+    stepPanels.forEach((panel) => {
+      panel.hidden = Number(panel.dataset.step) !== stepNumber;
+    });
+
+    if (stepNumber === 1) {
+      statusPill.textContent = "STEP 1 OF 3 · CAPTURE BACKGROUND";
+    } else if (stepNumber === 2) {
+      statusPill.textContent = `STEP 2 OF 3 · ${activeColor.toUpperCase()} CLOTH`;
+    } else {
+      statusPill.textContent = `STEP 3 OF 3 · CLOAK ACTIVE (${activeColor.toUpperCase()})`;
+    }
+  }
 
   function rgbToHsvOpenCV(r, g, b) {
     const rn = r / 255;
@@ -82,13 +101,6 @@
     return false;
   }
 
-  function updateNotificationActive() {
-    statusPill.textContent = `CLOAK ACTIVE · ${activeColor.toUpperCase()}`;
-    notifTitle.textContent = "HOLD UP YOUR CLOAK";
-    notifSubtitle.textContent =
-      "Your background is locked. Hold up your matching cloth or recapture anytime.";
-  }
-
   function captureBackground() {
     if (!video.videoWidth || !video.videoHeight) return;
     offscreen.width = canvas.width;
@@ -98,7 +110,7 @@
     offCtx.drawImage(video, -offscreen.width, 0, offscreen.width, offscreen.height);
     offCtx.restore();
     backgroundData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
-    updateNotificationActive();
+    showStep(2);
   }
 
   function startCountdownCapture() {
@@ -173,7 +185,7 @@
       });
       video.srcObject = stream;
       await video.play();
-      statusPill.textContent = "STEP 1 OF 3 · CAPTURE BACKGROUND";
+      showStep(1);
     } catch (err) {
       fallbackMessage.textContent =
         "Camera access was blocked or no webcam was found. Allow camera access and try again.";
@@ -192,13 +204,16 @@
   captureTimerBtn.addEventListener("click", startCountdownCapture);
   retryCameraBtn.addEventListener("click", initCamera);
 
+  step2BackBtn.addEventListener("click", () => showStep(1));
+  step2NextBtn.addEventListener("click", () => showStep(3));
+  step3BackBtn.addEventListener("click", () => showStep(2));
+  recaptureBtn.addEventListener("click", () => showStep(1));
+
   colorButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeColor = btn.dataset.color;
       colorButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-      if (backgroundData) {
-        updateNotificationActive();
-      }
+      showStep(currentStep);
     });
   });
 

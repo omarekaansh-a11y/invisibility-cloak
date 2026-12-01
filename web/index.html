@@ -18,8 +18,8 @@
         <video id="webcam" playsinline autoplay muted hidden></video>
         <canvas id="stage" width="1280" height="720"></canvas>
 
-        <aside class="notifications" aria-label="Setup notifications">
-          <div class="notif-card">
+        <aside class="notifications" aria-label="Step-by-step notifications">
+          <div class="notif-card" id="notif-card">
             <div class="notif-header">
               <span class="notif-meta" id="status-pill">STEP 1 OF 3 · CAMERA READY</span>
               <button id="toggle-panel-btn" class="notif-toggle" type="button">
@@ -28,9 +28,10 @@
             </div>
 
             <div id="notif-body" class="notif-body">
-              <div class="notif-section">
-                <h1 class="notif-title" id="notif-title">CAPTURE EMPTY BACKGROUND</h1>
-                <p class="notif-subtitle" id="notif-subtitle">
+              <!-- Step 1 -->
+              <div class="notif-step" data-step="1">
+                <h1 class="notif-title">CAPTURE EMPTY BACKGROUND</h1>
+                <p class="notif-subtitle">
                   Step out of the frame, then take a background photo.
                 </p>
                 <div class="notif-actions">
@@ -43,10 +44,12 @@
                 </div>
               </div>
 
-              <div class="notif-divider"></div>
-
-              <div class="notif-section">
-                <span class="notif-meta">STEP 2 · CLOTH COLOR</span>
+              <!-- Step 2 -->
+              <div class="notif-step" data-step="2" hidden>
+                <h1 class="notif-title">MATCH YOUR CLOTH COLOR</h1>
+                <p class="notif-subtitle">
+                  Pick the color that matches your bright solid cloth.
+                </p>
                 <div class="notif-actions">
                   <button class="btn color-btn is-active" data-color="red" type="button">
                     Red
@@ -58,12 +61,22 @@
                     Blue
                   </button>
                 </div>
+                <div class="notif-nav">
+                  <button id="step2-back-btn" class="btn btn-ghost" type="button">
+                    Back
+                  </button>
+                  <button id="step2-next-btn" class="btn btn-primary" type="button">
+                    Next
+                  </button>
+                </div>
               </div>
 
-              <div class="notif-divider"></div>
-
-              <div class="notif-section">
-                <span class="notif-meta">STEP 3 · HOLD UP YOUR CLOAK</span>
+              <!-- Step 3 -->
+              <div class="notif-step" data-step="3" hidden>
+                <h1 class="notif-title">HOLD UP YOUR CLOAK</h1>
+                <p class="notif-subtitle">
+                  Step back in with your cloth. Tune sensitivity if edges flicker.
+                </p>
                 <div class="notif-actions">
                   <button id="ghost-btn" class="btn" type="button" aria-pressed="false">
                     Ghost Mode: Off
@@ -79,6 +92,14 @@
                       value="1.0"
                     />
                   </label>
+                </div>
+                <div class="notif-nav">
+                  <button id="step3-back-btn" class="btn btn-ghost" type="button">
+                    Change Color
+                  </button>
+                  <button id="recapture-btn" class="btn btn-ghost" type="button">
+                    Recapture
+                  </button>
                 </div>
               </div>
             </div>
