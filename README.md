@@ -2,7 +2,7 @@
 
 Welcome to the **Invisibility Cloak** project! This is an interactive computer vision application built using Python and OpenCV. By utilizing real-time image processing, color space segmentations, and pixel-wise bitwise operations, this script allows you to magically "disappear" behind a solid-colored cloth (e.g., a bright red or green blanket) right in front of your webcam.
 
-This project is a phenomenal follow-up for computer vision beginners who want to move past basic video I/O and dive deep into practical image math, matrix manipulations, and frame-blending pipelines.
+Try it at invisibility-cloak-delta.vercel.app
 
 ---
 
