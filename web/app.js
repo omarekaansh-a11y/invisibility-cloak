@@ -4,6 +4,11 @@
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
   const statusPill = document.getElementById("status-pill");
+  const notifTitle = document.getElementById("notif-title");
+  const notifSubtitle = document.getElementById("notif-subtitle");
+  const notifBody = document.getElementById("notif-body");
+  const togglePanelBtn = document.getElementById("toggle-panel-btn");
+
   const fallback = document.getElementById("camera-fallback");
   const fallbackMessage = document.getElementById("fallback-message");
   const retryCameraBtn = document.getElementById("retry-camera-btn");
@@ -15,7 +20,6 @@
   const ghostBtn = document.getElementById("ghost-btn");
   const toleranceSlider = document.getElementById("tolerance-slider");
   const colorButtons = Array.from(document.querySelectorAll(".color-btn"));
-  const stepOne = document.querySelector('[data-step="1"]');
 
   const offscreen = document.createElement("canvas");
   const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
@@ -78,6 +82,13 @@
     return false;
   }
 
+  function updateNotificationActive() {
+    statusPill.textContent = `CLOAK ACTIVE · ${activeColor.toUpperCase()}`;
+    notifTitle.textContent = "HOLD UP YOUR CLOAK";
+    notifSubtitle.textContent =
+      "Your background is locked. Hold up your matching cloth or recapture anytime.";
+  }
+
   function captureBackground() {
     if (!video.videoWidth || !video.videoHeight) return;
     offscreen.width = canvas.width;
@@ -87,9 +98,7 @@
     offCtx.drawImage(video, -offscreen.width, 0, offscreen.width, offscreen.height);
     offCtx.restore();
     backgroundData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
-
-    stepOne.classList.add("is-done");
-    statusPill.textContent = `Cloak active (${activeColor})`;
+    updateNotificationActive();
   }
 
   function startCountdownCapture() {
@@ -156,7 +165,7 @@
 
   async function initCamera() {
     fallback.hidden = true;
-    statusPill.textContent = "Requesting camera…";
+    statusPill.textContent = "STEP 1 OF 3 · REQUESTING CAMERA";
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
@@ -164,14 +173,20 @@
       });
       video.srcObject = stream;
       await video.play();
-      statusPill.textContent = "Step 1: Capture empty background";
+      statusPill.textContent = "STEP 1 OF 3 · CAPTURE BACKGROUND";
     } catch (err) {
       fallbackMessage.textContent =
         "Camera access was blocked or no webcam was found. Allow camera access and try again.";
       fallback.hidden = false;
-      statusPill.textContent = "Camera unavailable";
+      statusPill.textContent = "CAMERA UNAVAILABLE";
     }
   }
+
+  togglePanelBtn.addEventListener("click", () => {
+    const collapsed = !notifBody.hidden;
+    notifBody.hidden = collapsed;
+    togglePanelBtn.textContent = collapsed ? "Expand" : "Minimize";
+  });
 
   captureNowBtn.addEventListener("click", captureBackground);
   captureTimerBtn.addEventListener("click", startCountdownCapture);
@@ -182,7 +197,7 @@
       activeColor = btn.dataset.color;
       colorButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
       if (backgroundData) {
-        statusPill.textContent = `Cloak active (${activeColor})`;
+        updateNotificationActive();
       }
     });
   });
